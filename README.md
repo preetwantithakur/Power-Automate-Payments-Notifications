@@ -29,7 +29,8 @@ The result is one clean payment list, ready for Power Automate.
 The flow reads the payments table and goes through the rows one by one.
 
 - **Check:** Is the status "Pending", and is there an email address?
-- **Send:** The customer gets an email with the payment details.
+- **Look up:** The flow finds the right rule for the payment type in a second table. The rule says which documents and answers the bank needs.
+- **Send:** The customer gets an email with the payment details, the documents needed and the questions.
 - **Update:** The flow marks the row "Sent", or "Error" if there is no email address.
 
 ## What I tested
@@ -40,8 +41,23 @@ I tested the flow with a separate table of 12 made-up payments.
 |---|---|
 | Messy account numbers | Cleaned and matched correctly |
 | Account not in the customer list | The payment stays in the list for a manual check |
+| Document lookup | For an advance export payment, the email asked for the pro forma invoice |
 | Missing email address | No email is sent, and the row is marked "Error" |
 | Email service refuses to send | The row stays "Pending" and can be tried again |
+
+## Screenshots
+
+**The flow after a successful run**
+
+![Flow run](Successful%20Test%20Run.png)
+
+**The email to the customer**
+
+![Email to the customer](Sample%20Email.png)
+
+**The payments table after a run**
+
+![Payments table](Updated%20Excel%20Payments.png)
 
 ## Data protection
 
@@ -53,11 +69,9 @@ I tested the flow with a separate table of 12 made-up payments.
 
 For daily use in a company, IT would connect the flow to the real systems, use a business email service, and set up security and monitoring.
 
-## Next steps
+## Next step
 
-**1. Add the right document list for each payment type.**
-
-**2. Add an AI step that checks export documents against the payment.** This is an idea and is not built yet.
+**Add an AI step that checks export documents against the payment.** This is an idea and is not built yet.
 
 The customer sends the commercial invoice and the shipping bill. The AI reads both documents and picks out the important details. The flow then compares them with the payment:
 
