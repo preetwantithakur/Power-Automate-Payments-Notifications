@@ -8,7 +8,7 @@ When a payment arrives from abroad, the bank has to inform the customer and ask 
 
 ## Why I built it
 
-I worked with a process like this in banking operations, where notifications were first sent by hand. I was responsible for the requirements, testing and rollout, and worked closely with IT. Automation cut the processing time by 70%.
+I worked with a process like this in banking operations, where notifications were first sent by hand. I built the first version of the flow and was responsible for the requirements, testing and rollout. IT then scaled it up. Automation cut the processing time by 70%.
 
 In this project, I rebuilt the process with made-up data, from the raw data to the customer email, with Power Query and Power Automate.
 
